@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Consultant Daily Resident Handover</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 20px;
+}
+.container {
+    max-width: 1100px;
+    margin: auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+h2, h3 {
+    margin-top: 0;
+    color: #1f3a5f;
+}
+label {
+    font-weight: bold;
+}
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+textarea {
+    resize: vertical;
+}
+.patient-box {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: #fafafa;
+}
+.tasks label {
+    font-weight: normal;
+}
+button {
+    background: #1f7aed;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+button:hover {
+    background: #155fc1;
+}
+.copy-btn {
+    background: #28a745;
+}
+.copy-btn:hover {
+    background: #1f8a39;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>📋 Consultant Daily Resident Handover</h2>
+
+<label>Consultant Name</label>
+<input id="consultant" placeholder="Dr. ...">
+
+<label>Date</label>
+<input id="date" type="date">
+
+<hr>
+
+<h3>👨‍⚕️ Admitted Patients Summary</h3>
+
+<div id="patients"></div>
+
+<button onclick="addPatient()">➕ Add Patient</button>
+
+<hr>
+
+<h3>✅ Tasks To Be Done Today</h3>
+<div class="tasks">
+    <label><input type="checkbox" class="task"> Review vitals & charts</label><br>
+    <label><input type="checkbox" class="task"> Review labs</label><br>
+    <label><input type="checkbox" class="task"> Review imaging</label><br>
+    <label><input type="checkbox" class="task"> Adjust medications</label><br>
+    <label><input type="checkbox" class="task"> Fluids & electrolytes plan</label><br>
+    <label><input type="checkbox" class="task"> Specialist consult follow-up</label><br>
+    <label><input type="checkbox" class="task"> Update family</label><br>
+    <label><input type="checkbox" class="task"> Discharge planning</label>
+</div>
+
+<br>
+
+<button class="copy-btn" onclick="copyWhatsApp()">📲 Copy for WhatsApp</button>
+
+</div>
+
+<script>
+function addPatient() {
+    const div = document.createElement("div");
+    div.className = "patient-box";
+    div.innerHTML = `
+        <label>Patient Name / MRN</label>
+        <input class="p-name">
+
+        <label>Age / Gender</label>
+        <input class="p-age">
+
+        <label>Diagnosis</label>
+        <input class="p-dx">
+
+        <label>Current Status</label>
+        <textarea class="p-status" rows="2"></textarea>
+
+        <label>Plan for Today</label>
+        <textarea class="p-plan" rows="2"></textarea>
+    `;
+    document.getElementById("patients").appendChild(div);
+}
+
+function copyWhatsApp() {
+    let text = "🩺 *Consultant Daily Handover*\n\n";
+    text += "*Consultant:* " + document.getElementById("consultant").value + "\n";
+    text += "*Date:* " + document.getElementById("date").value + "\n\n";
+
+    const patients = document.querySelectorAll(".patient-box");
+    patients.forEach((p, i) => {
+        text += `*Patient ${i+1}:*\n`;
+        text += "Name/MRN: " + p.querySelector(".p-name").value + "\n";
+        text += "Age/Gender: " + p.querySelector(".p-age").value + "\n";
+        text += "Diagnosis: " + p.querySelector(".p-dx").value + "\n";
+        text += "Status: " + p.querySelector(".p-status").value + "\n";
+        text += "Plan: " + p.querySelector(".p-plan").value + "\n\n";
+    });
+
+    text += "*Tasks for Today:*\n";
+    document.querySelectorAll(".task").forEach(t => {
+        if (t.checked) text += "✔ " + t.parentElement.innerText + "\n";
+    });
+
+    navigator.clipboard.writeText(text);
+    alert("Copied! Paste directly into WhatsApp.");
+}
+</script>
+
+</body>
+</html>
